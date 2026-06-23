@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrangeHRM Automation Reports</title>
+  <style>
+    :root {
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --primary-color: #2563eb;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --neutral-bg: #f3f4f6;
+      --neutral-text: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 40px 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-section {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+      gap: 24px;
+    }
+
+    .report-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .report-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .report-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-color);
+      word-break: break-word;
+    }
+
+    .report-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .browser-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .browser-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: #f9fafb;
+      border: 1px solid var(--border-color);
+      transition: all 0.2s;
+    }
+
+    .browser-link:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    .browser-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .browser-icon {
+      font-size: 18px;
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-total {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+      border: 1px solid #d1d5db;
+    }
+
+    .badge-passed {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-failed {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+    }
+
+    /* Status lines indicating overall health */
+    .browser-link.status-passed { border-left: 4px solid #16a34a; }
+    .browser-link.status-failed { border-left: 4px solid #dc2626; }
+    .browser-link.status-unknown { border-left: 4px solid #9ca3af; }
+
+    @media (max-width: 768px) {
+      body { padding: 20px 12px; }
+      .report-grid { grid-template-columns: 1fr; }
+      .browser-link { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <h1>OrangeHRM Automation Hub</h1>
+      <div class="subtitle">Continuous Integration Test Execution Reports</div>
+    </div>
+    <div class="report-grid">
+      {{REPORT_ITEMS}}
+    </div>
+  </div>
+</body>
+</html>

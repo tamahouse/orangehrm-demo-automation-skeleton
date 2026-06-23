@@ -1,0 +1,17 @@
+package core.driver;
+
+import org.openqa.selenium.WebDriver;
+
+public class DriverManager {
+
+    private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+
+    public static void setDriver(WebDriver driverInstance) {
+    }
+
+    public static WebDriver getDriver() {
+    }
+
+    public static void quit() {
+    }
+}
